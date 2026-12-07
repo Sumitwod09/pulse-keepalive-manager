@@ -31,5 +31,16 @@
     "last_state": "ONLINE",
     "latency_ms": 859,
     "last_checked_at": "2026-12-07 21:43 UTC"
+  },
+  {
+    "id": "11846f3c",
+    "name": "walmart",
+    "url": "https://walmart-sumit-wod.streamlit.app/",
+    "app_type": "streamlit",
+    "is_active": true,
+    "last_status": null,
+    "last_state": "PENDING",
+    "latency_ms": null,
+    "last_checked_at": null
   }
 ]
