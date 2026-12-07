@@ -31,5 +31,16 @@
     "last_state": "ONLINE",
     "latency_ms": 858,
     "last_checked_at": "2026-12-07 21:27 UTC"
+  },
+  {
+    "id": "f693aba9",
+    "name": "Pulse",
+    "url": "https://pulse-sumit-wod.streamlit.app/",
+    "app_type": "streamlit",
+    "is_active": true,
+    "last_status": null,
+    "last_state": "PENDING",
+    "latency_ms": null,
+    "last_checked_at": null
   }
 ]
