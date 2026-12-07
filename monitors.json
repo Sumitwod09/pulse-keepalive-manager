@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cinematch-svd",
+    "name": "CineMatch (Netflix SVD)",
+    "url": "https://netflix-sumit-wod.streamlit.app/",
+    "app_type": "streamlit",
+    "is_active": true,
+    "last_status": null,
+    "last_state": "PENDING",
+    "latency_ms": null,
+    "last_checked_at": null
+  },
+  {
+    "id": "walmart-retail-link",
+    "name": "Walmart Retail Link",
+    "url": "https://walmart-capstone-project.streamlit.app/",
+    "app_type": "streamlit",
+    "is_active": true,
+    "last_status": null,
+    "last_state": "PENDING",
+    "latency_ms": null,
+    "last_checked_at": null
+  },
+  {
+    "id": "wesee-vision",
+    "name": "WeSee Vision App",
+    "url": "https://we-see-you.vercel.app/",
+    "app_type": "http",
+    "is_active": true,
+    "last_status": null,
+    "last_state": "PENDING",
+    "latency_ms": null,
+    "last_checked_at": null
+  }
+]

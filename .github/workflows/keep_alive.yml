@@ -1,0 +1,76 @@
+name: Scheduled Keep-Alive Worker
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Runs every 6 hours (use '*/30 * * * *' for 30-min intervals)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping-monitors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install requests & Playwright
+        run: |
+          pip install requests playwright
+          playwright install chromium
+
+      - name: Ping Active URLs in monitors.json
+        run: |
+          python - << 'EOF'
+          import json, time, requests
+          from datetime import datetime, timezone
+          from playwright.sync_api import sync_playwright
+
+          with open("monitors.json", "r") as f:
+              monitors = json.load(f)
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              page = browser.new_page()
+
+              for m in monitors:
+                  if not m.get("is_active", True):
+                      continue
+                  t0 = time.time()
+                  try:
+                      if m.get("app_type") == "streamlit":
+                          resp = page.goto(m["url"], wait_until="networkidle", timeout=45000)
+                          page.wait_for_timeout(4000)
+                          code = resp.status if resp else 200
+                      else:
+                          resp = requests.get(m["url"], timeout=20)
+                          code = resp.status_code
+
+                      ms = round((time.time() - t0) * 1000)
+                      state = "ONLINE" if code < 400 else "ERROR"
+                  except Exception as e:
+                      print(f"Error pinging {m['url']}: {e}")
+                      code, ms, state = 0, 0, "DOWN"
+
+                  m["last_status"] = code
+                  m["last_state"] = state
+                  m["latency_ms"] = ms
+                  m["last_checked_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+              browser.close()
+
+          with open("monitors.json", "w") as f:
+              json.dump(monitors, f, indent=2)
+          EOF
+
+      - name: Commit Updated Status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add monitors.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update monitor status" && git push)
