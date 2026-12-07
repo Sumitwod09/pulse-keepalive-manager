@@ -49,9 +49,9 @@
     "url": "https://sumitwod.vercel.app",
     "app_type": "streamlit",
     "is_active": true,
-    "last_status": null,
-    "last_state": "PENDING",
-    "latency_ms": null,
-    "last_checked_at": null
+    "last_status": 200,
+    "last_state": "ONLINE",
+    "latency_ms": 541,
+    "last_checked_at": "2026-12-07 22:16 UTC"
   }
 ]
