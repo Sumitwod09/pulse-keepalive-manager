@@ -7,8 +7,8 @@
     "is_active": true,
     "last_status": 200,
     "last_state": "ONLINE",
-    "latency_ms": 7400,
-    "last_checked_at": "2026-12-19 20:50 UTC"
+    "latency_ms": 7477,
+    "last_checked_at": "2026-12-20 03:29 UTC"
   },
   {
     "id": "wesee-vision",
@@ -18,8 +18,8 @@
     "is_active": true,
     "last_status": 200,
     "last_state": "ONLINE",
-    "latency_ms": 830,
-    "last_checked_at": "2026-12-19 20:50 UTC"
+    "latency_ms": 787,
+    "last_checked_at": "2026-12-20 03:29 UTC"
   },
   {
     "id": "f693aba9",
@@ -29,8 +29,8 @@
     "is_active": true,
     "last_status": 200,
     "last_state": "ONLINE",
-    "latency_ms": 7227,
-    "last_checked_at": "2026-12-19 20:51 UTC"
+    "latency_ms": 7112,
+    "last_checked_at": "2026-12-20 03:29 UTC"
   },
   {
     "id": "11846f3c",
@@ -40,8 +40,8 @@
     "is_active": true,
     "last_status": 200,
     "last_state": "ONLINE",
-    "latency_ms": 7234,
-    "last_checked_at": "2026-12-19 20:51 UTC"
+    "latency_ms": 7147,
+    "last_checked_at": "2026-12-20 03:30 UTC"
   },
   {
     "id": "b09394a0",
@@ -51,7 +51,7 @@
     "is_active": true,
     "last_status": 200,
     "last_state": "ONLINE",
-    "latency_ms": 5138,
-    "last_checked_at": "2026-12-19 20:51 UTC"
+    "latency_ms": 4915,
+    "last_checked_at": "2026-12-20 03:30 UTC"
   }
 ]
